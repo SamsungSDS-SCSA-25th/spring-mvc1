@@ -1,1 +1,32 @@
-# spring-mvc1
+# spring-servlet
+
+- ### 현대 웹 시스템의 구조
+![web-system.png](img/web-system.png)
+
+- ### 서블릿이란?
+  - **"개발자가 비즈니스 로직 개발에만 집중"** 할 수 있도록, http의 모든 과정을 자동으로 처리해주는 패키지
+  ![why-servlet.png](img/why-servlet.png)
+  ![servlet-arch.png](img/servlet-arch.png)
+
+  - request, reponse 인스턴스는 매번 생성
+  - helloServlet 인스턴스는 **"싱글톤"** 재사용
+    - 공유변수 사용에 유의!!!
+  - **멀티쓰레드** 지원 -> 여러 클라이언트가 와도 ok
+  ![multi-thread.png](img/multi-thread.png)
+  - 하지만, 쓰레드 생성비용이 크고 서버 강제종료 위험성- -> **쓰레드 풀** 을 이용
+  - 쓰레드 풀 이상의 리소스를 사용하지 않는다.
+  - 쓰레드가 미리 생성되어 있어, 생성비용이 없다.
+  ![thread-pool.png](img/thread-pool.png)
+
+- ### HTML, HTTP API, CSR, SSR
+  - 서버가 클라이언트에 반환하는 형식
+    - 정적 리소스 (일반 html, img)
+    ![static.png](img/static.png)
+    - 동적 리소스 (타임리프, jsp)
+    ![dynamic.png](img/dynamic.png)
+    - **HTTP API (json)**
+    ![api1.png](img/api1.png)
+    ![api2.png](img/api2.png)
+
+  - CSR vs SSR
+  ![ssr-csr.png](img/ssr-csr.png)
