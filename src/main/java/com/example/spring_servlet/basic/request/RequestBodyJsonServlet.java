@@ -25,7 +25,7 @@ public class RequestBodyJsonServlet extends HelloServlet {
         String messageBody = StreamUtils.copyToString(inputStream, StandardCharsets.UTF_8);
         System.out.println("messageBody = " + messageBody);
 
-        // json을 자바객체로 변환해주는 ObjectMapper
+        // json -> 자바객체로 변환(역직렬화) 해주는 ObjectMapper
         HelloData helloData = objectMapper.readValue(messageBody, HelloData.class);
 
         // getter로 정보 조회

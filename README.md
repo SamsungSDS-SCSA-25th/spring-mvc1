@@ -47,4 +47,6 @@
   - #### HttpServletResponse
     - http response 만드는 메서드들은 아래 코드 참고
       - [ResponseHeaderServlet.java](src/main/java/com/example/spring_servlet/basic/response/ResponseHeaderServlet.java)
+    - JSON 형태로 http 응답
+      - [ResponseJsonServlet.java](src/main/java/com/example/spring_servlet/basic/response/ResponseJsonServlet.java)
     
