@@ -20,7 +20,7 @@ public class MemberRepository {
     private MemberRepository() {
     }
 
-    // 인스턴스 조회만 열어두기
+    // 인스턴스 조회만 열어두기 Getter
     public static MemberRepository getInstance() {
         return instance;
     }
