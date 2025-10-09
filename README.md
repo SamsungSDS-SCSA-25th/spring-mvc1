@@ -39,3 +39,6 @@
   ![http-request.png](img/http-request.png)
     - GET 쿼리 파라미터 [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
     - POST HTML Form [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
+    - JSON 형식으로 http 요청 [RequestBodyJsonServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestBodyJsonServlet.java)
+
+
