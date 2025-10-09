@@ -37,8 +37,14 @@
     - [RequestHeaderServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestHeaderServlet.java)
   - 클라이언트가 서버로 http 요청하는 3가지 방법
   ![http-request.png](img/http-request.png)
-    - GET 쿼리 파라미터 [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
-    - POST HTML Form [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
-    - JSON 형식으로 http 요청 [RequestBodyJsonServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestBodyJsonServlet.java)
-
-
+    - GET 쿼리 파라미터 
+      - [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
+    - POST HTML Form 
+      - [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
+    - JSON 형식으로 http 요청 
+      - [RequestBodyJsonServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestBodyJsonServlet.java)
+  
+  - #### HttpServletResponse
+    - http response 만드는 메서드들은 아래 코드 참고
+      - [ResponseHeaderServlet.java](src/main/java/com/example/spring_servlet/basic/response/ResponseHeaderServlet.java)
+    

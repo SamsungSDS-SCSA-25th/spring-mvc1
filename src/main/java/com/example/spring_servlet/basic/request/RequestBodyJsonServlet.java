@@ -12,7 +12,7 @@ import org.springframework.util.StreamUtils;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-@WebServlet(name = "requestBodyJsonServlet", urlPatterns = "request-body-json")
+@WebServlet(name = "requestBodyJsonServlet", urlPatterns = "/request-body-json")
 public class RequestBodyJsonServlet extends HelloServlet {
 
     private ObjectMapper objectMapper = new ObjectMapper();
