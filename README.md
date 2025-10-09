@@ -30,3 +30,10 @@
 
   - CSR vs SSR
   ![ssr-csr.png](img/ssr-csr.png)
+
+- ### HttpServlet
+  - #### HttpServletRequest
+  - http request의 정보 조회 메서드들은 아래 코드 참고
+    - [RequestHeaderServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestHeaderServlet.java)
+  - 클라이언트가 서버로 http 요청하는 3가지 방법
+  ![http-request.png](img/http-request.png)
