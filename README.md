@@ -38,4 +38,4 @@
   - 클라이언트가 서버로 http 요청하는 3가지 방법
   ![http-request.png](img/http-request.png)
     - GET 쿼리 파라미터 [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
-    - 
+    - POST HTML Form [RequestParamServlet.java](src/main/java/com/example/spring_servlet/basic/request/RequestParamServlet.java)
