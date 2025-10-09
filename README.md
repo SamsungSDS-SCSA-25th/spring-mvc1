@@ -50,3 +50,12 @@
     - JSON 형태로 http 응답
       - [ResponseJsonServlet.java](src/main/java/com/example/spring_servlet/basic/response/ResponseJsonServlet.java)
     
+- ### JSP의 등장
+  - 단순히 Servlet 만으로 자바 코드로 html을 억지로 만드는 것은 비효율적
+  - html 코드에 자바코드를 심는 **JSP** 를 배워보자!
+    - 따라서, 동적 html의 코드가 좀 더 깔끔해짐
+      - <% ~~ %> 안에 java 코드 넣을 수 있어, html 안에 로직 넣기 가능함
+    - 하지만, JSP에 비즈니스 로직이 들어가 무거워진다는 단점이 있음 (유지보수 어려움)
+    - **MVC 패턴** 의 등장!
+      - 비즈니스 로직은 Servlet에서 처리
+      - JSP는 View 역할에만 집중하게 하자
