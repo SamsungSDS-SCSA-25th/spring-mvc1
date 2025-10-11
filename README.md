@@ -106,3 +106,8 @@
     - viewPath에서 URI 겹치는 부분 공통화
     - spring을 사용하니 코드가 엄청 길다. 하지만, 유지보수하기는 좋은 패턴이 되었다!
   
+  - #### V4 - 단순하고 실용적인 Controller
+    ![fc-v4.png](img/fc-v4.png)
+    - V3에서 ModelView 객체를 반환하는 것에서, 
+    - 단순히 ViewName만 반환하도록 Refactor
+    - model도 파라미터로 사용하여 Controller에서 로직 처리가능하게 하여 Refactor가 가능하였다.
