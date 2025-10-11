@@ -99,3 +99,10 @@
       - dispather로 viewPath 받아서 forword 한다.
     - V1과 달리 MyView 객체에 viewPath 담아, 각 Controller에서 반환
     - Front Controller에서 view로 render 한다.
+  
+  - #### V3 - Model 추가
+    ![fc-v3.png](img/fc-v3.png)
+    - Servlet의 종속성을 제거하고, Model 이라는 객체를 직접 만들어본다.
+    - viewPath에서 URI 겹치는 부분 공통화
+    - spring을 사용하니 코드가 엄청 길다. 하지만, 유지보수하기는 좋은 패턴이 되었다!
+  
