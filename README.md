@@ -77,7 +77,19 @@
   - #### View
     - 모델에 담겨있는 데이터를 사용해서 화면을 그리는 일에 집중한다. 여기서는 HTML을 생성하는 부분을 말한다.
   
-  - **'Front Controller'** 의 등장
+  - **'Front Controller'** 의 등장 => Spring MVC의 'DispatchServlet'이 이 패턴임
     - Controller가 전부 따로 분리되어 있어 공통로직을 처리하기가 번거롭다.
     - 따라서, 각각의 Controller로 배분하는 수문장 역할을 하는 'Front Controller'가 필요하다.
-
+    - Front Controller만 서블릿이 필요하다. good! 
+    ![front-controller.png](img/front-controller.png)
+  
+  - #### V1 - Front Controller의 도입
+    ![fc-v1.png](img/fc-v1.png)
+    - Controller 인터페이스를 만들고, (다형성 이용)
+      - Front Controller
+        - /* 를 사용하여 모든 http 요청을 받는다.
+        - 생성자로 각 Controller를 HashMap에 저장하고,
+        - URI를 얻어서 그 Controller로 @Override 한다.
+      - 세부 Controller 들을 구현한다.
+        
+  - 
