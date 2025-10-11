@@ -92,4 +92,10 @@
         - URI를 얻어서 그 Controller로 @Override 한다.
       - 세부 Controller 들을 구현한다.
         
-  - 
+  - #### V2 - View 분리
+    ![fc-v2.png](img/fc-v2.png)
+    - MyView 객체가 Controller -> View 로의 연결을 맡는다.
+    - render 메서드를 생성한다.
+      - dispather로 viewPath 받아서 forword 한다.
+    - V1과 달리 MyView 객체에 viewPath 담아, 각 Controller에서 반환
+    - Front Controller에서 view로 render 한다.
