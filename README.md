@@ -179,3 +179,12 @@
        - `InternalResourceView` 는 JSP처럼 포워드 `forward()` 를 호출해서 처리할 수 있는 경우에 사용한다.
     5. **view.render()**
        - `view.render()` 가 호출되고 `InternalResourceView` 는 `forward()` 를 사용해서 JSP를 실행한다.
+  
+  - #### 실무에서 사용하는 최종 Spring MVC 패턴
+    - [SpringMemberControllerV3.java](src/main/java/com/example/spring_servlet/springmvc/v3/SpringMemberControllerV3.java)
+    - 파일 하나로 위 MVC 패턴을 다 만들 수 있다!.. 개쩐다,,,
+    - ViewName String으로 직접 반환
+    - @RequestParam 사용
+    - @RequestMapping -> @GetMapping, @PostMapping
+    - 아래 속성값들도 꼭 참고! (prefix, suffix, debug ...)
+      - [application.properties](src/main/resources/application.properties)
