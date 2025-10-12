@@ -116,9 +116,66 @@
     ![fc-v5.png](img/fc-v5.png)
     - 여러가지 형태의 Controller를 사용하고 싶다...
     - **Adapter 패턴**을 적용하자!
-      - FrontController -> HandlerAdapter -> Adapter(Controller)
+      - `FrontController` -> `HandlerAdapter` -> `Adapter(Controller)`
     - 결과적으로, FrontController에서 Handler의 정보만 주입하면 여러가지 Controller를 사용할 수 있다.
       - Interface 다형성 덕분이다.
 
   - Annotation(@) 기반으로 Refactor 하면 더 편하게 MVC 패턴을 다룰 수 있을 것이다.
     - Spring MVC가 @기반으로 설계되어 있다.
+
+- ### Spring MVC
+  - java only MVC vs Spring MVC (비교)
+  ![compare-mvc.png](img/compare-mvc.png)
+  
+  - #### 동작 순서
+    1. **핸들러 조회**: 핸들러 매핑을 통해 요청 URL에 매핑된 핸들러(컨트롤러)를 조회한다.
+    2. **핸들러 어댑터 조회**: 핸들러를 실행할 수 있는 핸들러 어댑터를 조회한다.
+    3. **핸들러 어댑터 실행**: 핸들러 어댑터를 실행한다.
+    4. **핸들러 실행**: 핸들러 어댑터가 실제 핸들러를 실행한다.
+    5. **ModelAndView 반환**: 핸들러 어댑터는 핸들러가 반환하는 정보를 ModelAndView로
+    6. **변환**해서 반환한다.
+    7. **viewResolver 호출**: 뷰 리졸버를 찾고 실행한다.
+       - JSP의 경우: `InternalResourceViewResolver` 가 자동 등록되고, 사용된다.
+    8. **View 반환**: 뷰 리졸버는 뷰의 논리 이름을 물리 이름으로 바꾸고, 렌더링 역할을 담당하는 뷰 객체를 반환한다.
+       - JSP의 경우 `InternalResourceView(JstlView)` 를 반환하는데, 내부에 `forward()` 로직이 있다.
+    9. **뷰 렌더링**: 뷰를 통해서 뷰를 렌더링 한다.
+
+  - #### 주요 인터페이스 목록
+    - 핸들러 매핑: `org.springframework.web.servlet.HandlerMapping`
+    - 핸들러 어댑터: `org.springframework.web.servlet.HandlerAdapter`
+    - 뷰 리졸버: `org.springframework.web.servlet.ViewResolver`
+    - 뷰: `org.springframework.web.servlet.View`
+
+  - ##### Controller를 실행하기 위해 필요한 2가지
+    - **HandlerMapping(핸들러 매핑)**
+      - 핸들러 매핑에서 이 컨트롤러를 찾을 수 있어야 한다.
+      - ex. **스프링 빈의 이름으로 핸들러를 찾을 수 있는 핸들러 매핑**이 필요하다.
+    - **HandlerAdapter(핸들러 어댑터)**
+      - 핸들러 매핑을 통해서 찾은 핸들러를 실행할 수 있는 핸들러 어댑터가 필요하다.
+      - ex. `Controller` 인터페이스를 실행할 수 있는 핸들러 어댑터를 찾고 실행해야 한다.
+    - Spring의 아래 기능을 사용한다. **(0순위가 실무에서 대부분 사용하는 것임)**
+      - **HandlerMapping**
+        ```
+        0 = RequestMappingHandlerMapping : 애노테이션 기반의 컨트롤러인 @RequestMapping에서 사용
+        1 = BeanNameUrlHandlerMapping : 스프링 빈의 이름으로 핸들러를 찾는다.
+        ```
+      - **HandlerAdapter**
+        ```
+        0 = RequestMappingHandlerAdapter : 애노테이션 기반의 컨트롤러인 @RequestMapping에서 사용
+        1 = HttpRequestHandlerAdapter : HttpRequestHandler 처리
+        2 = SimpleControllerHandlerAdapter : Controller 인터페이스(애노테이션X, 과거에 사용) 처리
+        ```
+  - #### ViewResolver 동작 
+    - 보통 `InternalResourceViewResolver`가 호출된다.
+    1. **핸들러 어댑터 호출**
+       - 핸들러 어댑터를 통해 `new-form` 이라는 논리 뷰 이름을 획득한다.
+    2. **ViewResolver 호출**
+       - `new-form` 이라는 뷰 이름으로 viewResolver를 순서대로 호출한다.
+       - `BeanNameViewResolver` 는 `new-form` 이라는 이름의 스프링 빈으로 등록된 뷰를 찾아야 하는데 없다.
+       - `InternalResourceViewResolver` 가 호출된다.
+    3. **InternalResourceViewResolver**
+       - 이 뷰 리졸버는 `InternalResourceView` 를 반환한다.
+    4. **뷰 - InternalResourceView**
+       - `InternalResourceView` 는 JSP처럼 포워드 `forward()` 를 호출해서 처리할 수 있는 경우에 사용한다.
+    5. **view.render()**
+       - `view.render()` 가 호출되고 `InternalResourceView` 는 `forward()` 를 사용해서 JSP를 실행한다.
