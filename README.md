@@ -111,3 +111,14 @@
     - V3에서 ModelView 객체를 반환하는 것에서, 
     - 단순히 ViewName만 반환하도록 Refactor
     - model도 파라미터로 사용하여 Controller에서 로직 처리가능하게 하여 Refactor가 가능하였다.
+
+  - #### V5 - 유연한 Controller
+    ![fc-v5.png](img/fc-v5.png)
+    - 여러가지 형태의 Controller를 사용하고 싶다...
+    - **Adapter 패턴**을 적용하자!
+      - FrontController -> HandlerAdapter -> Adapter(Controller)
+    - 결과적으로, FrontController에서 Handler의 정보만 주입하면 여러가지 Controller를 사용할 수 있다.
+      - Interface 다형성 덕분이다.
+
+  - Annotation(@) 기반으로 Refactor 하면 더 편하게 MVC 패턴을 다룰 수 있을 것이다.
+    - Spring MVC가 @기반으로 설계되어 있다.
